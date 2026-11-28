@@ -4,6 +4,9 @@ Welcome to the **Job Portal App** — a full-featured job portal platform that c
 
 🌐 **Live Demo (Frontend)**: [https://jop-portal-three.vercel.app/](https://jop-portal-three.vercel.app/)
 
+![Job Portal home](docs/screenshot.png)
+
+
 ---
 
 ## ✨ Features
