@@ -80,20 +80,28 @@ POST /status/:id/update – Update status of an applicant (auth)
 
 ## 🚀 Getting Started
 
-Follow these instructions to set up the backend on your local machine:
-
-### 1. Clone the repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/Ahmed-bahget/Jop-Portal.git
--backend
-cd job-portal/backend
+cd Jop-Portal
+```
+
+### 2. Backend
+
+```bash
+cd backend
+cp .env.example .env   # fill in your own values
 npm install
-PORT=1500
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
 npm start
--frontend
-cd job-portal/frontend
+```
+
+### 3. Frontend
+
+```bash
+cd frontend
 npm install
 npm run dev
+```
+
+> Secrets live in `backend/.env`, which is git-ignored. Never commit real credentials.
