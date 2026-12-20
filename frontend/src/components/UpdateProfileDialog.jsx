@@ -67,7 +67,6 @@ const UpdateProfileDialog = ({ open, setOpen }) => {
                 setOpen(false);
             }
         } catch (error) {
-            console.log(error);
             const errorMessage = error.response?.data?.message || "Something went wrong";
             toast.error(errorMessage);
         } finally {

@@ -39,7 +39,7 @@ export const applyJob = async (req, res)=>{
             success:true
         })
     } catch (error) {
-        console.log(error);
+        console.error(error);
         if (!res.headersSent) {
             return res.status(500).json({
                 message: "Failed to submit application, please try again",
@@ -70,7 +70,7 @@ export const getAppliedJobs = async (req,res)=>{
             success:true
         })
     } catch (error) {
-        console.log(error);
+        console.error(error);
         if (!res.headersSent) {
             return res.status(500).json({
                 message: "Failed to load your applications",
@@ -109,7 +109,7 @@ export const getAplicants = async (req,res)=>{
             success:true
         })
     } catch (error) {
-        console.log(error);
+        console.error(error);
         if (!res.headersSent) {
             return res.status(500).json({
                 message: "Failed to load applicants",
@@ -154,7 +154,7 @@ export const updateStatus = async (req, res)=>{
             success:true
         })
     } catch (error) {
-        console.log(error);
+        console.error(error);
         if (!res.headersSent) {
             return res.status(500).json({
                 message: "Failed to update status",

@@ -17,9 +17,7 @@ const JobDescription = () => {
     const params = useParams();
     const jobId = params.id;
     const {User} = useSelector(store=>store.auth);
-    console.log(User);
     const {singleJob} = useSelector(store=>store.job);
-    console.log(singleJob);
     const user = User;
 
     const isApplied = singleJob?.applications?.some(app => app.applicant === user?.id);
@@ -38,7 +36,6 @@ const JobDescription = () => {
                 toast.success(res.data.message);
             }
         } catch (error) {
-            console.log(error);
             toast.error(error?.response?.data?.message || 'Error applying to job');
         }
     };
@@ -51,7 +48,6 @@ const JobDescription = () => {
                     dispatch(setSingleJob(res.data.job));
                 }
             } catch (error) {
-                console.log(error);
             }
         }
         fetchSingleJob();

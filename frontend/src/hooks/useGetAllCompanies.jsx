@@ -15,7 +15,6 @@ const useGetAllCompanies = () => {
                     dispatch(setAllCompanies(res.data.companies));
                 }
             } catch (error) {
-                console.log(error);
             }
         }
         getAllCompanies();

@@ -45,7 +45,6 @@ const Login = () => {
                 toast.success(res.data.message)
             }
         } catch (error) {
-            console.log(error);
         }
         finally {
             dispatch(setloading(false))

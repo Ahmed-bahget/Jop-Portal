@@ -6,6 +6,38 @@ Welcome to the **Job Portal App** — a full-featured job portal platform that c
 
 ![Job Portal home](docs/screenshot.png)
 
+## What it is
+
+A full-stack job portal: seekers create a profile and apply, employers create a company and post jobs, admins see everything. Live demo: https://jop-portal-three.vercel.app/
+
+## Stack
+
+React (Vite) + Redux Toolkit on the front end, Node.js/Express with MongoDB and Mongoose on the back end, JWT in an httpOnly cookie for auth, Cloudinary for logos, resumes and profile photos.
+
+## Run it locally
+
+```bash
+# backend
+cd backend && cp .env.example .env      # fill DB_URL, SECRET_ACCESSTOKEN, Cloudinary keys
+npm install && npm run dev              # http://localhost:5000
+
+# frontend
+cd frontend && npm install && npm run dev   # http://localhost:5173
+```
+
+## Architecture in five lines
+
+- `backend/routes` declares the HTTP surface; every mutating route goes through `isAuthenticated`, which verifies the JWT cookie and puts the user id on `req`.
+- `backend/controller` holds the logic, one file per resource: user, company, job, application.
+- `backend/models` are Mongoose schemas; a job references a company, an application references a job and an applicant.
+- `frontend/src/redux` keeps the session, job lists and filters in slices; `frontend/src/hooks` wraps every API call in one hook per endpoint.
+- `frontend/src/components/admin` is the recruiter side, the rest of `components` the public side.
+
+## Demo data
+
+The listings on the live demo come from five fictional companies (Nile Byte, Deltaworks, Coastal Labs, Giza Metrics, Remote Harbor) seeded for the demo, with EGP salaries. They are not real employers, and the recruiter account behind them is a demo account.
+
+---
 
 ---
 

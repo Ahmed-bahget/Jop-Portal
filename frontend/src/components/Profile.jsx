@@ -18,7 +18,6 @@ const Profile = () => {
 
   useEffect(() => {
     setUser(User);
-    console.log(User);
   }, [User]); 
 
   return (
