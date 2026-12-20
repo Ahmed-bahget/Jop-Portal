@@ -14,11 +14,15 @@ const jobSlice = createSlice({
         // Add separate states for different filter types
         locationFilter: "",
         industryFilter: "",
-        salaryFilter: ""
+        salaryFilter: "",
+        jobsError: false
     },
     reducers: {
         setAllJobs: (state, action) => {
             state.allJobs = action.payload || [];
+        },
+        setJobsError: (state, action) => {
+            state.jobsError = action.payload;
         },
         setSearchedJobs: (state, action) => {
             state.searchedJobs = action.payload || [];
@@ -60,6 +64,7 @@ const jobSlice = createSlice({
 
 export const {
     setAllJobs,
+    setJobsError,
     setSearchedJobs,
     setSingleJob,
     setAllAdminJobs,

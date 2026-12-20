@@ -10,23 +10,28 @@ import useGetAllJobs from '@/hooks/useGetAllJobs'
 
 const LatestJobs = () => {
     useGetAllJobs();
-    const { allJobs } = useSelector(store => store.job);
-    console.log("LatestJobs - allJobs:", allJobs);
+    const { allJobs, jobsError } = useSelector(store => store.job);
     
     useEffect(() => {
-        console.log("LatestJobs component mounted");
     }, []);
     
     const renderJobCards = () => {
         if (!allJobs) {
-            console.log("Jobs are still loading, showing skeletons");
             return Array(6).fill(0).map((_, idx) => (
                 <JobCardSkeleton key={idx} />
             ))
         }
 
+        if (jobsError) {
+            return (
+                <div className="col-span-1 sm:col-span-2 lg:col-span-3 text-center py-12">
+                    <h3 className="text-xl font-medium text-gray-700">Could not load jobs right now</h3>
+                    <p className="text-gray-500 mt-2">The service may be starting up. Please refresh the page in a moment.</p>
+                </div>
+            )
+        }
+
         if (allJobs.length === 0) {
-            console.log("No jobs found");
             return (
                 <div className="col-span-1 sm:col-span-2 lg:col-span-3 text-center py-12">
                     <h3 className="text-xl font-medium text-gray-700">No jobs available</h3>
@@ -35,7 +40,6 @@ const LatestJobs = () => {
             )
         }
 
-        console.log("Rendering jobs:", allJobs.slice(0, 6));
         return allJobs.slice(0, 6).map((job) => (
             <LatestJobCards key={job._id} job={job} />
         ))

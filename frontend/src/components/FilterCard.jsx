@@ -109,7 +109,7 @@ const FilterCard = () => {
                     >
                       <RadioGroupItem value={option} id={itemId} />
                       <Label htmlFor={itemId} className="text-sm text-gray-700 cursor-pointer flex-1">
-                        {option}{section.filterType === "Salary" ? "$" : ""}
+                        {option}{section.filterType === "Salary" ? "k EGP" : ""}
                       </Label>
                     </div>
                   );

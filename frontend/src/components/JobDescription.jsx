@@ -70,7 +70,7 @@ const JobDescription = () => {
                             <div className='flex flex-wrap items-center gap-2 mb-4'>
                                 <Badge className='bg-blue-100 text-blue-700 hover:bg-blue-100'>{singleJob?.position} Positions</Badge>
                                 <Badge className='bg-red-100 text-red-700 hover:bg-red-100'>{singleJob?.jobType}</Badge>
-                                <Badge className='bg-purple-100 text-purple-700 hover:bg-purple-100'>{singleJob?.salary} $</Badge>
+                                <Badge className='bg-purple-100 text-purple-700 hover:bg-purple-100'>EGP {singleJob?.salary?.toLocaleString()}</Badge>
                             </div>
                             {singleJob?.company && (
                                 <p className='text-gray-600 font-medium'>{singleJob.company.name}</p>
@@ -112,7 +112,7 @@ const JobDescription = () => {
                                 </div>
                                 <div>
                                     <p className='text-sm text-gray-500'>Salary</p>
-                                    <p className='font-medium text-gray-900'>{singleJob?.salary} $</p>
+                                    <p className='font-medium text-gray-900'>EGP {singleJob?.salary?.toLocaleString()}</p>
                                 </div>
                             </div>
 

@@ -111,8 +111,8 @@ const Job = ({ job }) => {
                 </Badge>
 
                 <Badge variant='outline' className='font-medium bg-[#f0f1ff] text-[#6A38C2] hover:bg-[#e8eaff]'>
-                    <DollarSign className='w-3 h-3 mr-1' />
-                    {job?.salary}
+                    <span className='text-xs font-semibold mr-1'>EGP</span>
+                    {job?.salary?.toLocaleString()}
                 </Badge>
             </div>
 

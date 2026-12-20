@@ -16,8 +16,16 @@ export const register = async (req,res)=>{
     }
 
     const file = req.file;
-    const fileUri = getDataUri(file);
-    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+    let profilePhoto = "";
+    if (file) {
+        try {
+            const fileUri = getDataUri(file);
+            const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+            profilePhoto = cloudResponse.secure_url;
+        } catch (uploadError) {
+            console.log("profile photo upload failed", uploadError);
+        }
+    }
 
 
     const user = await User.findOne({email});
@@ -36,7 +44,7 @@ export const register = async (req,res)=>{
         password:hashPassword,
         role,
         profile:{
-            profilePhoto: cloudResponse.secure_url,
+            profilePhoto,
         }
     });
 
@@ -47,6 +55,12 @@ export const register = async (req,res)=>{
 
 }catch(err){
     console.log(err)
+    if (!res.headersSent) {
+        return res.status(500).json({
+            message: "Registration failed, please try again",
+            success: false
+        })
+    }
 }
 }
 
